@@ -1,0 +1,25 @@
+/* Events, and the days inside a week */
+/* events */
+.ev{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:4px 22px;align-items:center;width:100%;padding:14px 18px 14px 14px;border-radius:14px;background:var(--cell);margin-bottom:10px;transition:transform .5s var(--spring)}
+.ev:hover{transform:translateX(8px)}
+.ev .dt{background:var(--e);color:#0a0c14;border-radius:10px;text-align:center;padding:9px 0 7px;font-size:20px;line-height:1.1}.ev .dt b{display:block;font-size:40px;line-height:1;font-weight:400}
+.ev .nm{font-size:30px;line-height:1.1;font-weight:400;display:block}.ev .in,.ev small{font-size:20px;color:var(--soft)}
+.ev.gone{opacity:.6}
+:root{--e:#a9dc3c}
+.tl .days .e{background:var(--e);flex-grow:3;transition:transform .4s var(--spring)}
+.tl .days .lit{transform:scaleY(1.45)}
+.cal button .el{font-size:15px;line-height:1.1;overflow:hidden;white-space:nowrap;max-width:100%}
+.cal button.has{box-shadow:inset 0 -5px 0 var(--e)}
+
+.wl{display:block;white-space:nowrap}
+.sub{color:var(--soft);margin:-14px 0 14px}.cols .sub{margin:-4px 0 8px}
+.dt{background:var(--c);color:#0a0c14!important;border-radius:10px;text-align:center;padding:9px 0 7px;font-size:20px;line-height:1.1;width:86px;flex:none}.dt b{display:block;font-size:40px;line-height:1;font-weight:400;color:inherit!important}
+.dr h3,.mh{font-size:30px;line-height:1.1;font-weight:400}.dr.now{box-shadow:inset 0 0 0 3px var(--c)}.evl{color:var(--e)}[data-theme=light] .evl{color:#4f7400}
+.mh{margin:28px 0 12px;scroll-margin-top:16px}
+.dr{display:grid;grid-template-columns:86px minmax(0,1fr);gap:20px;align-items:start;background:var(--cell);border-radius:16px;padding:16px 20px 10px 16px;margin-top:12px}.dr label:last-child{border:0}
+.dr input{background-color:var(--panel)}.dr input:checked{background-color:var(--c)}
+
+.cal button .rt{color:var(--soft);padding:0}.cal button:hover .rt,.cal button.on .rt{color:inherit}
+@media(max-width:700px){
+ .dr{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}.dr .dt{display:flex;gap:8px;justify-content:center;align-items:center;width:auto;justify-self:start;padding:6px 14px}.dr .dt b{font-size:20px}
+ .mh{font-size:20px}.ev .dt{width:62px;font-size:15px}}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 planner</title>
+<link rel="preload" href="css/planner-pixel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/days.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/picker.css">
+<link rel="stylesheet" href="css/small-screens.css">
+<script src="js/base.js"></script>
+</head>
+<body>
+<div class="wrap">
+ <main id="home">
+  <div class="top"><p id="when"></p><button class="chip" popovertarget="menu" hidden></button><button class="menub" popovertarget="menu">Menu</button><button class="theme" aria-label="Switch between dark and light"><i></i></button></div>
+  <div class="hero"><div class="dots"><canvas id="cv" role="img" aria-label="2027, drawn with 365 pixels, one for each day"></canvas><div class="tip" id="tip"></div></div>
+   <div><h1>Every pixel is one day of your year.</h1><p>Pick a pixel to plan that day, or open a folder.</p><div class="mkey" id="moodKey" hidden></div></div></div>
+  <div class="sum"><h2>Where you are now</h2><p id="sum"></p></div>
+  <div class="tl" id="tl"></div>
+  <div class="exs" id="exams" hidden></div>
+  <div class="grid" id="grid"></div>
+  <section class="bk2"><div><h2>Backup</h2><p id="bkInfo"></p></div><button class="add main" data-act="backup">Save a backup</button><button class="add" data-act="restore">Load a backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></section>
+ </main>
+ <main id="open" hidden>
+  <div class="top"><button class="homeb" data-id="">All folders</button><nav class="pill" id="pill" aria-label="Folders"></nav><button class="chip" popovertarget="menu" hidden></button><button class="menub" popovertarget="menu">Menu</button><button class="theme" aria-label="Switch between dark and light"><i></i></button></div>
+  <div class="shell"><span class="st" id="st"></span><div class="sheet" id="sheet"></div></div>
+ </main>
+</div>
+<div id="menu" popover role="dialog" aria-label="Menu">
+ <div id="mList"><h2>Menu</h2><div class="items" id="mItems"></div></div>
+ <!-- one section for each menu item; its data-view matches the id in the MENU list -->
+ <section data-view="watch" hidden><div class="mh2"><button class="mback" aria-label="Back to menu">Back</button><h2>Watch</h2></div>
+ <div class="face"><div class="ring wring" data-w="16" data-h="16" aria-hidden="true"></div><div class="time wt" role="timer" aria-label="Stopwatch time">00:00:00</div></div>
+ <div class="wbtn"><button class="wgo">Start</button><button class="wreset">Reset</button><button class="wfull">Full screen</button></div></section>
+ <section data-view="focus" hidden><div class="mh2"><button class="mback" aria-label="Back to menu">Back</button><h2>Focus timer</h2></div>
+ <div class="face"><div class="ring fring" data-w="16" data-h="16" aria-hidden="true"></div><div class="fmid"><p class="fmode"></p><div class="time ft" role="timer" aria-label="Time left">25:00</div><p class="fdone"></p></div></div>
+ <div class="wbtn"><button class="fgo">Start</button><button class="fskip">Reset</button></div><p class="tiny">25 minutes of work, then a 5 minute break.</p></section>
+ <section data-view="money" hidden><div class="mh2"><button class="mback" aria-label="Back to menu">Back</button><h2>Money</h2></div>
+ <div class="spent" id="spent"></div><form id="mform"><input name="t" maxlength="60" autocomplete="off" placeholder="Bus, lunch, books" aria-label="What you spent on" required><input name="a" type="number" min="0.01" max="9999999" step="0.01" inputmode="decimal" placeholder="Taka" aria-label="Amount in taka" required><button>Add</button></form>
+ <div class="spends" id="spends"></div></section>
+ <section data-view="mood" hidden><div class="mh2"><button class="mback" aria-label="Back to menu">Back</button><h2>Mood</h2></div><div id="mood"></div></section>
+</div>
+<div id="wf" role="dialog" aria-modal="true" aria-label="Full screen watch" hidden>
+ <div class="ring wring wide" data-w="20" data-h="12" aria-hidden="true"></div><div class="ring wring tall" data-w="12" data-h="20" aria-hidden="true"></div>
+ <div class="wt" role="timer" aria-label="Stopwatch time">00:00:00</div>
+ <div class="wbtn"><button class="wgo">Start</button><button class="wreset">Reset</button><button class="wexit">Exit full screen</button></div>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" popover="manual" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/routine.js"></script>
+<script src="js/mood.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/picker.js"></script>
+<script src="js/picture.js"></script>
+<script src="js/semester.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/money.js"></script>
+<script src="js/year.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

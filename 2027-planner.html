@@ -230,6 +230,8 @@ dialog h3{font-size:20px;font-weight:400}.or{margin-top:22px;padding-top:18px;bo
 /* semesters */
 .semline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:-8px 0 24px;padding:10px 12px 10px 18px;border-radius:13px;background:var(--cell);color:var(--soft)}.semline>span{flex:1 1 220px;min-width:0}.semline b{font-weight:400;color:var(--ink)}.semline .add{background:var(--c);color:#0a0c14}
 .terms{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 20px}.terms button{padding:8px 14px;border-radius:11px;background:var(--cell)}.terms [aria-pressed=true]{background:var(--c);color:#0a0c14}.hello{margin-bottom:8px;color:#8fb4ff}[data-theme=light] .hello{color:#1f56c4}
+/* who made it, at the bottom of every page */
+.by{margin-top:32px;text-align:center;font-size:15px;color:var(--soft)}.by a{color:var(--ink);text-underline-offset:4px;display:inline-block;padding:8px 2px}.by a:hover{color:#4d86ff}
 
 /* The calendar and the clock for choosing a date or a time */
 .pk{position:relative;min-width:0}.pk input{position:absolute!important;inset:0;width:100%!important;height:100%;padding:0!important;opacity:0;pointer-events:none}
@@ -292,6 +294,7 @@ const nice=n=>{const d=dt(n);return `${wd(d)} ${d.getDate()} ${M[d.getMonth()]}`
   <div class="top"><button class="homeb" data-id="">All folders</button><nav class="pill" id="pill" aria-label="Folders"></nav><button class="chip" popovertarget="menu" hidden></button><button class="menub" popovertarget="menu">Menu</button><button class="theme" aria-label="Switch between dark and light"><i></i></button></div>
   <div class="shell"><span class="st" id="st"></span><div class="sheet" id="sheet"></div></div>
  </main>
+ <footer class="by">Developed by <a href="https://buildwithfardin.netlify.app/" target="_blank" rel="noopener">S M Fardin Islam</a></footer>
 </div>
 <div id="menu" popover role="dialog" aria-label="Menu">
  <div id="mList"><h2>Menu</h2><div class="items" id="mItems"></div></div>

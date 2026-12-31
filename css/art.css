@@ -1,0 +1,14 @@
+/* The artwork behind the page and at the bottom of it */
+#art{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#art svg{position:absolute;shape-rendering:crispEdges}
+.cloud{fill:#fff;opacity:.62;animation:drift var(--t) ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(90px)}}
+.moon{right:7%;top:15%;fill:#ffe9a8;opacity:.5}.star{position:absolute;width:var(--s);height:var(--s);background:#dfe6ff;opacity:.4;animation:shine 4s steps(3) var(--d) infinite alternate}@keyframes shine{to{opacity:.1}}
+[data-theme=light] .moon,[data-theme=light] .star,[data-theme=dark] .cloud{display:none}
+.wrap{padding-bottom:0!important}.land{height:170px;margin:26px calc(50% - 50vw) 0;overflow:hidden;position:relative;pointer-events:none}.land svg{position:absolute;bottom:0;left:50%;margin-left:-1295px;display:block}
+/* on the home page the hills are green; in a folder they take its colour */
+body{--gr:#58c98f}body:has(#open:not([hidden])){--gr:var(--pg,#58c98f)}
+.land .h1{fill:color-mix(in oklab,var(--gr) 48%,#fff)}.land .h2{fill:color-mix(in oklab,var(--gr) 88%,#fff)}.land .tr{fill:color-mix(in oklab,var(--gr) 72%,#12301f)}.land .t2{fill:color-mix(in oklab,var(--gr) 72%,#fff)}.land .wd{fill:#8a5a3c}.land .ws{fill:#fff7e6}.land .rf{fill:#ff5468}.land .wn{fill:#7fc4ff}.land .f0{fill:#fff}.land .f1{fill:#ffd23e}.land .f2{fill:#ff8fc0}
+.by{margin:0 calc(50% - 50vw)!important;padding:10px 16px 22px;background:color-mix(in oklab,var(--gr) 88%,#fff);color:#0a0c14!important}.by a{color:#0a0c14!important}
+[data-theme=dark] .land .h1{fill:color-mix(in oklab,var(--gr) 16%,#0b0c10)}[data-theme=dark] .land .h2,[data-theme=dark] .by{fill:color-mix(in oklab,var(--gr) 27%,#0b0c10);background:color-mix(in oklab,var(--gr) 27%,#0b0c10)}[data-theme=dark] .by,[data-theme=dark] .by a{color:#f3f5fa!important}
+[data-theme=dark] .land .tr{fill:color-mix(in oklab,var(--gr) 42%,#0b0c10)}[data-theme=dark] .land .t2{fill:color-mix(in oklab,var(--gr) 24%,#0b0c10)}[data-theme=dark] .land .wd{fill:#3d2a20}[data-theme=dark] .land .ws{fill:#4a4d5c}[data-theme=dark] .land .rf{fill:#7c2f3a}[data-theme=dark] .land .wn{fill:#ffd23e}[data-theme=dark] .land :is(.f0,.f1,.f2){opacity:.45}
+@media(max-width:560px){.cloud{scale:.72;transform-origin:0 0}.moon{scale:.75;top:33%;right:4%}.land{height:140px;margin-top:18px}}
+[data-theme=light] body::before{opacity:.6}

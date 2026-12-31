@@ -2,10 +2,13 @@
 // moving between folders
 let last;const cur=()=>F.find(x=>x[0]==location.hash.slice(1));
 function draw(){const f=cur();R=[];$('#home').hidden=!!f;$('#open').hidden=!f;
- if(f){last=f[0];$('#open').style.setProperty('--c',f[3]);$('#st').textContent=f[1];$('#sheet').innerHTML=f[5]();
+ if(f){last=f[0];$('#open').style.setProperty('--c',f[3]);document.body.style.setProperty('--pg',f[3]);$('#st').textContent=f[1];$('#sheet').innerHTML=f[5]();
   const p=$('#pill');p.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.id==f[0]));
   const b=p.querySelector('[aria-current]');$('.ind').style.width=b.offsetWidth+'px';$('.ind').style.transform=`translateX(${b.offsetLeft}px)`;p.scrollTo({left:b.offsetLeft-90,behavior:calm?'auto':'smooth'})}
- else{drawGrid();$$('.f').forEach(b=>b.style.animation='none');if(last){const b=$(`.f[data-id=${last}]`);b.style.viewTransitionName='folder';b.focus({focusVisible:false,preventScroll:true})}wake()}}
+ else{drawGrid();$$('.f').forEach(b=>b.style.animation='none');if(last){const b=$(`.f[data-id=${last}]`);b.style.viewTransitionName='folder';b.focus({focusVisible:false,preventScroll:true})}wake()}barColour()}
+// the phone's own top bar takes the colour of the page
+const barDot=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true});
+function barColour(){setTimeout(()=>{barDot.fillStyle=getComputedStyle(document.body).backgroundColor;barDot.fillRect(0,0,1,1);$('meta[name=theme-color]').content='#'+[...barDot.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,0)).join('')},400)}
 function slide(x){if(!calm)$('#sheet').firstElementChild.parentNode.animate([{transform:`translateX(${x}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.2,1)'})}
 addEventListener('hashchange',()=>{if(location.hash=='#weekly'&&!keepWk)wk=wkOf(TODAY);keepWk=false;const f=cur(),fromHome=!$('#home').hidden;
  if(f&&!fromHome){draw();slide(0);return}

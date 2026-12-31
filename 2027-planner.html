@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 planner</title>
+<meta name="theme-color" content="#d3e2ff">
 <style>
 /* Colours, fonts and the home page: the 365 pixels, the timeline and the folders */
 /* Planner Pixel: a small pixel font drawn for this planner. One pixel is a tenth of the font size, so use sizes of 15, 20, 30, 40, 50 or 60px. */
@@ -232,6 +233,10 @@ dialog h3{font-size:20px;font-weight:400}.or{margin-top:22px;padding-top:18px;bo
 .terms{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 20px}.terms button{padding:8px 14px;border-radius:11px;background:var(--cell)}.terms [aria-pressed=true]{background:var(--c);color:#0a0c14}.hello{margin-bottom:8px;color:#8fb4ff}[data-theme=light] .hello{color:#1f56c4}
 /* who made it, at the bottom of every page */
 .by{margin-top:32px;text-align:center;font-size:15px;color:var(--soft)}.by a{color:var(--ink);text-underline-offset:4px;display:inline-block;padding:8px 2px}.by a:hover{color:#4d86ff}
+/* day mode: a soft colour with pixels behind everything; an open folder tints the page in its own colour */
+[data-theme=light]{--bg:#d3e2ff;--soft:#4b5268}
+[data-theme=light] body{transition:background-color .35s}[data-theme=light] body:has(#open:not([hidden])){background-color:color-mix(in oklab,var(--pg,#4d86ff) 38%,#fff)}
+[data-theme=light] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22460%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%2220%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%220.05%22/%3E%3Crect%20x%3D%22210%22%20y%3D%2210%22%20width%3D%2230%22%20height%3D%2230%22%20opacity%3D%220.06%22/%3E%3Crect%20x%3D%22320%22%20y%3D%2290%22%20width%3D%2280%22%20height%3D%2280%22%20opacity%3D%220.035%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22170%22%20width%3D%2230%22%20height%3D%2230%22%20opacity%3D%220.05%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22280%22%20width%3D%2240%22%20height%3D%2240%22%20opacity%3D%220.04%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22240%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%220.045%22/%3E%3Crect%20x%3D%22370%22%20y%3D%22330%22%20width%3D%2230%22%20height%3D%2230%22%20opacity%3D%220.06%22/%3E%3Crect%20x%3D%22160%22%20y%3D%22370%22%20width%3D%2280%22%20height%3D%2280%22%20opacity%3D%220.03%22/%3E%3Crect%20x%3D%22300%22%20y%3D%22400%22%20width%3D%2220%22%20height%3D%2220%22%20opacity%3D%220.07%22/%3E%3Crect%20x%3D%2210%22%20y%3D%22410%22%20width%3D%2220%22%20height%3D%2220%22%20opacity%3D%220.06%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22100%22%20width%3D%2220%22%20height%3D%2220%22%20opacity%3D%220.07%22/%3E%3Crect%20x%3D%22400%22%20y%3D%22200%22%20width%3D%2220%22%20height%3D%2220%22%20opacity%3D%220.06%22/%3E%3C/svg%3E") 0 0/440px 460px}
 
 /* The calendar and the clock for choosing a date or a time */
 .pk{position:relative;min-width:0}.pk input{position:absolute!important;inset:0;width:100%!important;height:100%;padding:0!important;opacity:0;pointer-events:none}
@@ -246,6 +251,21 @@ dialog h3{font-size:20px;font-weight:400}.or{margin-top:22px;padding-top:18px;bo
 .pkt{flex:1;font-size:30px;line-height:1.1}.pkap{display:flex;gap:4px}.pkap button{padding:8px 12px;border-radius:9px;background:var(--cell)}
 .tr .pkb{min-height:44px;padding:7px 9px;gap:6px}.tr .pkb svg{width:16px;height:16px}
 @media(max-width:560px){.tr .pkb{font-size:15px}}
+
+/* The artwork behind the page and at the bottom of it */
+#art{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#art svg{position:absolute;shape-rendering:crispEdges}
+.cloud{fill:#fff;opacity:.62;animation:drift var(--t) ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(90px)}}
+.moon{right:7%;top:15%;fill:#ffe9a8;opacity:.5}.star{position:absolute;width:var(--s);height:var(--s);background:#dfe6ff;opacity:.4;animation:shine 4s steps(3) var(--d) infinite alternate}@keyframes shine{to{opacity:.1}}
+[data-theme=light] .moon,[data-theme=light] .star,[data-theme=dark] .cloud{display:none}
+.wrap{padding-bottom:0!important}.land{height:170px;margin:26px calc(50% - 50vw) 0;overflow:hidden;position:relative;pointer-events:none}.land svg{position:absolute;bottom:0;left:50%;margin-left:-1295px;display:block}
+/* on the home page the hills are green; in a folder they take its colour */
+body{--gr:#58c98f}body:has(#open:not([hidden])){--gr:var(--pg,#58c98f)}
+.land .h1{fill:color-mix(in oklab,var(--gr) 48%,#fff)}.land .h2{fill:color-mix(in oklab,var(--gr) 88%,#fff)}.land .tr{fill:color-mix(in oklab,var(--gr) 72%,#12301f)}.land .t2{fill:color-mix(in oklab,var(--gr) 72%,#fff)}.land .wd{fill:#8a5a3c}.land .ws{fill:#fff7e6}.land .rf{fill:#ff5468}.land .wn{fill:#7fc4ff}.land .f0{fill:#fff}.land .f1{fill:#ffd23e}.land .f2{fill:#ff8fc0}
+.by{margin:0 calc(50% - 50vw)!important;padding:10px 16px 22px;background:color-mix(in oklab,var(--gr) 88%,#fff);color:#0a0c14!important}.by a{color:#0a0c14!important}
+[data-theme=dark] .land .h1{fill:color-mix(in oklab,var(--gr) 16%,#0b0c10)}[data-theme=dark] .land .h2,[data-theme=dark] .by{fill:color-mix(in oklab,var(--gr) 27%,#0b0c10);background:color-mix(in oklab,var(--gr) 27%,#0b0c10)}[data-theme=dark] .by,[data-theme=dark] .by a{color:#f3f5fa!important}
+[data-theme=dark] .land .tr{fill:color-mix(in oklab,var(--gr) 42%,#0b0c10)}[data-theme=dark] .land .t2{fill:color-mix(in oklab,var(--gr) 24%,#0b0c10)}[data-theme=dark] .land .wd{fill:#3d2a20}[data-theme=dark] .land .ws{fill:#4a4d5c}[data-theme=dark] .land .rf{fill:#7c2f3a}[data-theme=dark] .land .wn{fill:#ffd23e}[data-theme=dark] .land :is(.f0,.f1,.f2){opacity:.45}
+@media(max-width:560px){.cloud{scale:.72;transform-origin:0 0}.moon{scale:.75;top:33%;right:4%}.land{height:140px;margin-top:18px}}
+[data-theme=light] body::before{opacity:.6}
 
 /* Phones, small windows, and people who turn animations off. This file must stay last. */
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -317,6 +337,21 @@ const nice=n=>{const d=dt(n);return `${wd(d)} ${d.getDate()} ${M[d.getMonth()]}`
 </div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status" popover="manual" hidden></div>
+<script>
+// The quiet artwork: clouds by day, a moon and stars at night, and a small landscape at the bottom of every page.
+// Everything is drawn from squares. Colours come from css/art.css, so they follow the theme and the open folder.
+const CLOUDS=['....####......|..########.##.|.############.|##############|.############.','...###.....|.#######...|##########.|.##########','..####...|.#######.|#########'];
+const cells=(rows,z,cls='')=>rows.split('|').map((r,y)=>[...r.matchAll(/#+/g)].map(m=>`<rect x="${m.index*z}" y="${y*z}" width="${m[0].length*z}" height="${z}" class="${cls}"/>`).join('')).join('');
+const cloud=(n,z,x,y,t)=>{const w=CLOUDS[n].split('|')[0].length*z,h=CLOUDS[n].split('|').length*z;return `<svg class="cloud" width="${w}" height="${h}" style="left:${x}%;top:${y}%;--t:${t}s">${cells(CLOUDS[n],z)}</svg>`};
+(()=>{const a=document.createElement('div');a.id='art';a.setAttribute('aria-hidden','true');const r=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
+ a.innerHTML=cloud(0,12,58,9,70)+cloud(1,9,-6,27,90)+cloud(2,10,72,46,80)+cloud(0,9,8,64,100)+cloud(1,11,60,82,75)+'<svg class="moon" width="72" height="72">'+cells('...###..|..###...|.###....|.###....|.####...|..####.#|...####.|........',9)+'</svg>'+Array.from({length:34},(_,i)=>`<i class="star" style="left:${(r(i+1)*100).toFixed(1)}%;top:${(r(i+51)*100).toFixed(1)}%;--s:${[3,3,4,6][i%4]}px;--d:${(r(i+9)*5).toFixed(1)}s"></i>`).join('');document.body.prepend(a);
+ // the landscape: two rows of hills, trees, a house and a few flowers, on a grid of 10 pixels
+ const Z=10,W=240,H=17,back=x=>Math.round(8+2.6*Math.sin(x/9+1)+1.7*Math.sin(x/21)),front=x=>Math.round(5+1.7*Math.sin(x/13)+1.1*Math.sin(x/6+2));let s='';const box=(x,y,w,h,c)=>s+=`<rect x="${x*Z}" y="${(H-y-h)*Z}" width="${w*Z}" height="${h*Z}" class="${c}"/>`;
+ const hills=(f,c)=>{for(let x=0;x<W;){let n=1;while(x+n<W&&f(x+n)==f(x))n++;box(x,0,n,f(x),c);x+=n}};hills(back,'h1');
+ const tree=(x,f,c='tr')=>{const b=f(x);box(x,b,1,2,'wd');box(x-2,b+2,5,2,c);box(x-1,b+4,3,1,c)};[14,37,88,99,141,176,213].forEach(x=>tree(x,back,'t2'));hills(front,'h2');[26,67,71,112,158,164,196,229].forEach(x=>tree(x,front));
+ const hx=126,hb=Math.min(front(hx),front(hx+6));box(hx,hb,7,4,'ws');box(hx-1,hb+4,9,1,'rf');box(hx,hb+5,7,1,'rf');box(hx+2,hb+6,3,1,'rf');box(hx+1,hb+1,2,2,'wn');box(hx+4,hb,2,3,'wd');[9,21,46,53,82,95,107,119,137,149,172,186,205,220].forEach((x,i)=>box(x,front(x)-1,1,1,'f'+i%3));
+ const f=$('.by'),l=document.createElement('div');l.className='land';l.setAttribute('aria-hidden','true');l.innerHTML=`<svg width="${W*Z}" height="${H*Z}" shape-rendering="crispEdges">${s}</svg>`;f.before(l)})();
+</script>
 <script>
 // Your saved tasks, events, goals, habits and notes. They stay in your browser, never in these files.
 const KEY='my-planner-2027';let SAVED={};try{SAVED=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
@@ -484,10 +519,13 @@ drawTl();
 // moving between folders
 let last;const cur=()=>F.find(x=>x[0]==location.hash.slice(1));
 function draw(){const f=cur();R=[];$('#home').hidden=!!f;$('#open').hidden=!f;
- if(f){last=f[0];$('#open').style.setProperty('--c',f[3]);$('#st').textContent=f[1];$('#sheet').innerHTML=f[5]();
+ if(f){last=f[0];$('#open').style.setProperty('--c',f[3]);document.body.style.setProperty('--pg',f[3]);$('#st').textContent=f[1];$('#sheet').innerHTML=f[5]();
   const p=$('#pill');p.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.id==f[0]));
   const b=p.querySelector('[aria-current]');$('.ind').style.width=b.offsetWidth+'px';$('.ind').style.transform=`translateX(${b.offsetLeft}px)`;p.scrollTo({left:b.offsetLeft-90,behavior:calm?'auto':'smooth'})}
- else{drawGrid();$$('.f').forEach(b=>b.style.animation='none');if(last){const b=$(`.f[data-id=${last}]`);b.style.viewTransitionName='folder';b.focus({focusVisible:false,preventScroll:true})}wake()}}
+ else{drawGrid();$$('.f').forEach(b=>b.style.animation='none');if(last){const b=$(`.f[data-id=${last}]`);b.style.viewTransitionName='folder';b.focus({focusVisible:false,preventScroll:true})}wake()}barColour()}
+// the phone's own top bar takes the colour of the page
+const barDot=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d',{willReadFrequently:true});
+function barColour(){setTimeout(()=>{barDot.fillStyle=getComputedStyle(document.body).backgroundColor;barDot.fillRect(0,0,1,1);$('meta[name=theme-color]').content='#'+[...barDot.getImageData(0,0,1,1).data].slice(0,3).map(v=>v.toString(16).padStart(2,0)).join('')},400)}
 function slide(x){if(!calm)$('#sheet').firstElementChild.parentNode.animate([{transform:`translateX(${x}px)`,opacity:.4},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.9,.2,1)'})}
 addEventListener('hashchange',()=>{if(location.hash=='#weekly'&&!keepWk)wk=wkOf(TODAY);keepWk=false;const f=cur(),fromHome=!$('#home').hidden;
  if(f&&!fromHome){draw();slide(0);return}
@@ -813,7 +851,7 @@ new ResizeObserver(()=>{layout();wake()}).observe(cv);
 // another tab changed something: show the newest version here
 addEventListener('storage',e=>{if(e.key==KEY&&!dlg.open)location.reload()});
 document.addEventListener('change',e=>{const s=e.target.dataset;if(!s.r)return;const [o,k]=R[s.r];o[k]=e.target.checked?1:0;if(s.g)$('#bar'+s.g).style.setProperty('--w',pct(OWN.goals[s.g].steps)+'%');save();$$('[data-ot]').forEach(i=>i.className='mine '+(OWN.tasks.find(t=>t.id==i.dataset.ot).d?'y':''));});
-function theme(b){const h=document.documentElement,set=()=>{h.dataset.theme=h.dataset.theme=='dark'?'light':'dark';paint();try{localStorage.setItem('my-planner-2027-theme',h.dataset.theme)}catch(e){}};
+function theme(b){const h=document.documentElement,set=()=>{h.dataset.theme=h.dataset.theme=='dark'?'light':'dark';paint();barColour();try{localStorage.setItem('my-planner-2027-theme',h.dataset.theme)}catch(e){}};
  if(!document.startViewTransition||calm)return set();const r=b.getBoundingClientRect(),x=r.left+22,y=r.top+22;h.classList.add('th');
  const v=document.startViewTransition(set);v.ready.then(()=>h.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${Math.hypot(innerWidth,innerHeight)}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});v.finished.finally(()=>h.classList.remove('th'))}
 

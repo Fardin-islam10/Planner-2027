@@ -1,0 +1,13 @@
+// The quiet artwork: clouds by day, a moon and stars at night, and a small landscape at the bottom of every page.
+// Everything is drawn from squares. Colours come from css/art.css, so they follow the theme and the open folder.
+const CLOUDS=['....####......|..########.##.|.############.|##############|.############.','...###.....|.#######...|##########.|.##########','..####...|.#######.|#########'];
+const cells=(rows,z,cls='')=>rows.split('|').map((r,y)=>[...r.matchAll(/#+/g)].map(m=>`<rect x="${m.index*z}" y="${y*z}" width="${m[0].length*z}" height="${z}" class="${cls}"/>`).join('')).join('');
+const cloud=(n,z,x,y,t)=>{const w=CLOUDS[n].split('|')[0].length*z,h=CLOUDS[n].split('|').length*z;return `<svg class="cloud" width="${w}" height="${h}" style="left:${x}%;top:${y}%;--t:${t}s">${cells(CLOUDS[n],z)}</svg>`};
+(()=>{const a=document.createElement('div');a.id='art';a.setAttribute('aria-hidden','true');const r=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
+ a.innerHTML=cloud(0,12,58,9,70)+cloud(1,9,-6,27,90)+cloud(2,10,72,46,80)+cloud(0,9,8,64,100)+cloud(1,11,60,82,75)+'<svg class="moon" width="72" height="72">'+cells('...###..|..###...|.###....|.###....|.####...|..####.#|...####.|........',9)+'</svg>'+Array.from({length:34},(_,i)=>`<i class="star" style="left:${(r(i+1)*100).toFixed(1)}%;top:${(r(i+51)*100).toFixed(1)}%;--s:${[3,3,4,6][i%4]}px;--d:${(r(i+9)*5).toFixed(1)}s"></i>`).join('');document.body.prepend(a);
+ // the landscape: two rows of hills, trees, a house and a few flowers, on a grid of 10 pixels
+ const Z=10,W=240,H=17,back=x=>Math.round(8+2.6*Math.sin(x/9+1)+1.7*Math.sin(x/21)),front=x=>Math.round(5+1.7*Math.sin(x/13)+1.1*Math.sin(x/6+2));let s='';const box=(x,y,w,h,c)=>s+=`<rect x="${x*Z}" y="${(H-y-h)*Z}" width="${w*Z}" height="${h*Z}" class="${c}"/>`;
+ const hills=(f,c)=>{for(let x=0;x<W;){let n=1;while(x+n<W&&f(x+n)==f(x))n++;box(x,0,n,f(x),c);x+=n}};hills(back,'h1');
+ const tree=(x,f,c='tr')=>{const b=f(x);box(x,b,1,2,'wd');box(x-2,b+2,5,2,c);box(x-1,b+4,3,1,c)};[14,37,88,99,141,176,213].forEach(x=>tree(x,back,'t2'));hills(front,'h2');[26,67,71,112,158,164,196,229].forEach(x=>tree(x,front));
+ const hx=126,hb=Math.min(front(hx),front(hx+6));box(hx,hb,7,4,'ws');box(hx-1,hb+4,9,1,'rf');box(hx,hb+5,7,1,'rf');box(hx+2,hb+6,3,1,'rf');box(hx+1,hb+1,2,2,'wn');box(hx+4,hb,2,3,'wd');[9,21,46,53,82,95,107,119,137,149,172,186,205,220].forEach((x,i)=>box(x,front(x)-1,1,1,'f'+i%3));
+ const f=$('.by'),l=document.createElement('div');l.className='land';l.setAttribute('aria-hidden','true');l.innerHTML=`<svg width="${W*Z}" height="${H*Z}" shape-rendering="crispEdges">${s}</svg>`;f.before(l)})();

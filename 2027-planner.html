@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -269,7 +269,7 @@ html.th::view-transition-old(root),html.th::view-transition-new(root){animation:
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-try{document.documentElement.dataset.theme=localStorage.getItem('my-planner-2027-theme')||'dark'}catch(e){}
+try{document.documentElement.dataset.theme=localStorage.getItem('my-planner-2027-theme')||'light'}catch(e){}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const q=new URLSearchParams(location.search).get('today'); // ?today=2027-06-18 previews another date
 const now=q?new Date(q+'T12:00'):new Date(),in27=now.getFullYear()==2027,dt=n=>new Date(2027,0,n),wd=d=>D[(d.getDay()+6)%7];
